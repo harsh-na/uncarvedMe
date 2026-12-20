@@ -1,80 +1,33 @@
-
-.section{
-    background-color: var(--about-back-color);
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    padding: 5vw;
-    padding-top: 4rem;
+.section {
+  background: var(--about-back-color);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 5rem max(6vw, (100vw - 74rem) / 2);
 }
-.heading{
-    font-family: 'Bungee Shade', sans-serif;
-    font-size: 4vw;
-    display: flex;
-    flex-direction: column;
-    color: white;
-    width: 50vw;
+.section h1 {
+  font: 400 clamp(2rem, 4.2vw, 3.75rem)/1.15 "Bungee Shade", sans-serif;
+  margin: 0 0 1rem;
 }
-.rightContainer{
-    width: 50vw;
-    font-size: min(1.2rem, 2vw);
-    font-family: 'Poppins', sans-serif;
-    color: white;
-    border-left: 1px solid whitesmoke;
-    padding: 1.5rem;
-    font-size: 1rem;
+.role { font-size: clamp(1rem, 1.5vw, 1.3rem); }
+.socialContainer { display: flex; gap: 1.6rem; margin-top: 1.6rem; }
+.socialContainer a { color: inherit; font-size: 1.65rem; display: flex; }
+.socialContainer a:hover { color: var(--education-back-color); }
+.rightContainer { border-left: 1px solid #ffffff77; padding-left: 3rem; }
+.rightContainer p { margin: 0 0 1rem; }
+.resumeButton {
+  display: inline-block;
+  color: inherit;
+  padding: .6rem 1rem;
+  border: 1px solid;
+  border-radius: .3rem;
+  text-decoration: none;
+  font-weight: 500;
 }
-
-.logo{
-    color: white;
-    margin-right: 2rem;
-    font-size: 2.5vw;
-}
-
-.cards{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    font-family: 'Poppins', sans-serif;
-}
-
-.resumeButton{
-    font-family: 'Poppins', sans-serif !important;
-    color: white !important;
-    border: 1px solid white !important;
-}
-@media only screen and (max-width: 800px) {
-    .section{
-        flex-direction: column;
-        padding-top: 4rem;
-    }
-    .heading{
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        font-size: 2rem;
-        margin-top: 2rem;
-        line-height: 4rem;
-    }
-    .socialContainer{
-        margin: 1rem;
-    }
-    .rightContainer{
-        width: 100%;
-        text-align: justify;
-        border-left: none;
-        font-size: 1rem;
-        padding: 1rem 0rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-    .typing{
-        font-size: 1.5rem !important;
-        line-height: 3rem !important;
-    }
-    .logo{
-        font-size: 1.5rem;
-        margin: 1rem;
-    }
+.resumeButton:hover { background: white; color: var(--about-back-color); }
+@media (max-width: 800px) {
+  .section { grid-template-columns: 1fr; gap: 2rem; padding-block: 3rem; }
+  .rightContainer { border: 0; padding: 0; }
 }

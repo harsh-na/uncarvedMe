@@ -1,7 +1,43 @@
-.filterButton{
-    background-color: transparent;
-    border: none;
-    color: white;
-    cursor: pointer;
-    outline: none !important;
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #064f79;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(6vw, (100vw - 74rem) / 2);
+  height: 4rem;
+}
+.header button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: bold 1.1rem monospace;
+  letter-spacing: .12rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 0;
+}
+.header svg { font-size: 1.65rem; }
+.header nav { display: flex; gap: 1.3rem; }
+.header a { color: inherit; text-decoration: none; font-size: .9rem; }
+.header a:hover { text-decoration: underline; }
+.header .toggle { display: none; }
+@media (max-width: 1050px) {
+  .header .toggle { display: flex; }
+  .header nav { display: none; }
+  .header .open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 1rem 6vw;
+    background: inherit;
+    max-height: calc(100vh - 6rem);
+    overflow: auto;
+  }
 }

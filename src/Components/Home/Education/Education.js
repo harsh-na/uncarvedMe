@@ -1,55 +1,22 @@
-import React from 'react'
-import classes from './Education.module.css'
-import EducationCard from './EducationCard/EducationCard'
-import AKGECLogo from '../../../Assets/Logos/AKGECLogoHS.png'
-import UPKSSVLogo from '../../../Assets/Logos/UPKSSVLogoHS.jpeg'
-const data = [
-  {
-    logo: AKGECLogo,
-    link: "https://www.akgec.ac.in/",
-    school: "Ajay Kumar Garg Engineering College, Ghaziabad",
-    degree: "B.Tech. Computer Science and Information Technology",
-    result: "7.7 (upto 6th semester)",
-    year: "2024",
-  },
-  {
-    logo: UPKSSVLogo,
-    link: "https://www.icbse.com/schools/u-p-kirana-seva-samiti-vidyalaya-gvy9gl/",
-    school: "U.P Kirana Seva Samiti Vidyalaya",
-    degree: "CISCE Intermediate",
-    result: "80.33%",
-    year: "2019",
-  },
-  {
-    logo: UPKSSVLogo,
-    link: "https://www.icbse.com/schools/u-p-kirana-seva-samiti-vidyalaya-gvy9gl",
+import React from "react";
+import styles from "../Home.module.css";
 
-    school: "U.P Kirana Seva Samiti Vidyalaya",
-    degree: "CISCE High School",
-    result: "84.66%",
-    year: "2017",
-  },
-];
-
-const Education = (props) => {
+export default function Education({ id }) {
   return (
-    <div className={classes.section} id={props.id}>
-      
-      <div className={classes.heading}>
-        <span>STUDY &nbsp;</span>
-        <span>ABODE</span>
+    <section id={id} className={styles.section}>
+      <h2>Education</h2>
+      <div>
+        <article className={styles.entry}>
+          <div className={styles.meta}>November 2020 – July 2024 · Ghaziabad, Uttar Pradesh</div>
+          <h3>Ajay Kumar Garg Engineering College</h3>
+          B.Tech in Computer Science and Information Technology · CGPA 7.8
+        </article>
+        <article className={styles.entry}>
+          <div className={styles.meta}>March 2019 · Kanpur, Uttar Pradesh</div>
+          <h3>U.P. Kirana Seva Samiti Vidyalaya</h3>
+          ISC (Class 12) · 85.5%
+        </article>
       </div>
-      <div className={classes.cards}>
-        {
-          data.map((item, key) => {
-            return (
-              <EducationCard key={key} link={item.link} logo={item.logo} school={item.school} degree={item.degree} year={item.year} result={item.result}  />
-            )
-          })
-        }
-      </div>
-    </div>
-  )
+    </section>
+  );
 }
-
-export default Education

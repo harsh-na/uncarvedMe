@@ -9,8 +9,6 @@ const FilterSlice = createSlice({
     initialState,
     reducers: {
         handleFilter(state, action) {
-            console.log(state);
-            console.log(action.payload);
             state.filter = action.payload;
         }
         

@@ -1,82 +1,31 @@
-import React from 'react'
-import classes from './Projects.module.css'
-import ProjectCard from './ProjectCard/ProjectCard'
+import React from "react";
+import ProjectCard from "./ProjectCard/ProjectCard";
+import styles from "../Home.module.css";
 
-const data = [
+const projects = [
   {
-    title: "ChitChat",
-    techStack: ["ReactJS", "NodeJS", "MongoDB", "ExpressJS"],
-    brief: `Build a Full Stack Chatting application using <strong>socket.io</strong> technology to establish Full duplex connection`,
-    description: [
-      " Developed real-time chat app using <strong>MERN stack</strong> (MongoDB, Express JS, ReactJS, NodeJS).",
-      " Utilized <strong>MongoDB</strong> for user profiles and chat messages storage.",
-      " Implemented <strong>Express.js</strong> for RESTful APIs handling user authentication and messaging. Integrated Socket.io for WebSocket communication enabling instant messaging. Ensured secure data storage, seamless real-time updates, and efficient retrieval.",
-    ],
-    github: "https://github.com/harsh-na/Chit-Chat.git",
-    website: "https://phenomenal-naiad-028871.netlify.app/",
-    drive: null,
+    title: "Trainlytix",
+    stack: "Python · FastAPI · MySQL · Generative AI · Prompt engineering",
+    brief: "A training operations platform that helps trainers prepare sessions and generate assessments with large language models.",
+    detail: "I built 15+ REST APIs across 6+ modules, including batches, sessions, attendance, assessments and resources. I added access controls for three roles and improved backend performance by about 20% by optimizing MySQL queries and API responses.",
+    github: "https://github.com/harsh-na/Trainlytix-1",
   },
   {
-    title: "Bharat Yojna ",
-    techStack: ["ReactJS", "NodeJS", "ExpressJS", "MongoDB"],
-    brief:
-      "This Project idea is taken in Smart India Hackathon and Rajasthan IT day Hackathon",
-    description: [
-      " Whenever a new scheme is launched by government a pop up notification will be send to the beneficiary.",
-      " Our application filters out schemes according to their Unique Identification Number which is provided after profile completion.",
-      "We Build this Project in a Team and Collaborate in an effective way",
-    ],
-    github: "https://github.com/kinsteve/Bharat-Yojana-Website-.git",
-    website: "https://hackathon-kinsteve.vercel.app/",
-    drive: null,
-  },
-  {
-    title: "Cloud Computing Website",
-    techStack: ["HTML", "CSS", "Javascript", "ReactJS", "MongoDB"],
-    brief:
-      "Official website for CloudComputing Cell of Ajay Kumar Garg Engineering College, Ghaziabad",
-    description: [
-      `Responsible for registering <strong>more than 1000 participants</strong> and conveying information about the fest`,
-      "Revamped the <strong>Frontend (HTML/CSS/JavaScript)</strong> as well as <strong>Backend (MongoDB)</strong> for storing Data of registered users of various events",
-      "Our Website got appraisal by Faculty Co-ordinators <strong> Asst. Prof Santosh Mishra and Dr. Veena Bharti</strong>",
-    ],
-    github: "https://github.com/tarupathak/CCC-Website",
-    website: "https://ccc-website-delta.vercel.app/",
-    drive: null,
-  },
-  {
-    title: "Codepeak Website",
-    techStack: ["ReactJS", "HTML", "CSS"],
-    brief:
-      "Official website for Codepeak (Open Source Program organised by IIT Patna in collaboration with IIT Guwahati)",
-    description: [
-      "Contributed to the website as a <strong>Contributor</strong> in Codepeak",
-      "Website was responsible for the registration of <strong>more than 3000 participants</strong>",
-      "Designed and coded several pages of the website from scratch. <strong>Fetched data from Gsheets to display on the leaderboard page and implemented a search bar for user convenience",
-    ],
-    github: "https://github.com/IITP-X-IITG/WoC-frontend",
-    website: "https://www.codepeak.tech/",
-    drive: null,
+    title: "SimplyFly",
+    stack: "ReactJS · Java · Spring Boot · MySQL · JPA/Hibernate",
+    brief: "A flight booking app where travelers can search flights, reserve seats and get e-tickets.",
+    detail: "I built 10+ REST APIs for authentication, search, booking, ticketing and dashboards across three user roles. The React single-page interface and JPA database operations reduced average booking latency by about 15%.",
+    github: "https://github.com/harsh-na/simply_fly",
   },
 ];
 
-const Projects = (props) => {
+export default function Projects({ id }) {
   return (
-    <div className={classes.section} id={props.id}>
-      <div className={classes.heading}>
-        PROJECTS
+    <section id={id} className={styles.section}>
+      <h2>Projects</h2>
+      <div>
+        {projects.map(project => <ProjectCard key={project.title} {...project} />)}
       </div>
-      <div className={classes.cards}>
-        {
-          data.map((item, key) => {
-            return (
-              <ProjectCard key={key} title={item.title} techStack={item.techStack} brief={item.brief} description={item.description} github={item.github} website={item.website} drive={item.drive} />
-            )
-          })
-        }
-      </div>
-    </div>
-  )
+    </section>
+  );
 }
-
-export default Projects
